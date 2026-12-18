@@ -108,7 +108,6 @@ bool read_wav(const std::string& filename, std::vector<int16_t>& data, uint32_t&
             blockAlign = read_u16(file);
             bits = read_u16(file);
 
-            // Skip any extra fmt bytes.
             file.seekg(chunkDataPos + static_cast<std::streamoff>(chunkSize));
             foundFmt = true;
         } else if (is_tag(chunkId, "data")) {
@@ -120,7 +119,6 @@ bool read_wav(const std::string& filename, std::vector<int16_t>& data, uint32_t&
             file.seekg(chunkDataPos + static_cast<std::streamoff>(chunkSize));
         }
 
-        // RIFF chunks are word-aligned.
         if (chunkSize % 2 != 0)
             file.seekg(file.tellg() + std::streamoff(1));
     }
@@ -169,7 +167,6 @@ bool read_wav(const std::string& filename, std::vector<int16_t>& data, uint32_t&
 
     auto read_sample = [&](size_t offset) -> int32_t {
         if (bits == 8) {
-            // PCM 8-bit WAV is unsigned: 0..255 -> -32768..32767.
             int value = static_cast<int>(raw[offset]) - 128;
             return value * 256;
         }
