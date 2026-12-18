@@ -421,7 +421,7 @@ WAV-файлом формата PCM 16-bit Mono.
 
 = ПРИЛОЖЕНИЕ Б. ИСХОДНЫЙ КОД
 <приложение-б-исходный-код>
-
+ссылка на git: https://github.com/VovanTusGit/ProgrLaba3
 Ниже приведены основные разработанные функции программы.
 
 ```c++
@@ -484,9 +484,7 @@ void change_volume(std::vector<int16_t>& data, double factor) {
 
 ```c++
 std::pair<std::vector<int16_t>, uint32_t>
-decimate(const std::vector<int16_t>& data,
-         uint32_t rate,
-         int N) {
+decimate(const std::vector<int16_t>& data, uint32_t rate, int N) {
     if (N <= 0) {
         return {{}, 0};
     }
